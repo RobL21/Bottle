@@ -1,20 +1,19 @@
 public class Bottle {
 
-    private double capacity;
+    private double oCapacity;
+    private double nCapacity;
 
     public Bottle(double c) {
-        capacity = c;
+        oCapacity = c;
+        nCapacity = oCapacity;
     }
 
-    public void updateAmount(double r){
-        double tempCap = capacity;
-        capacity -= r;
-        if (capacity < (capacity * 0.25)){
-            capacity = tempCap;
+    public double updateAmount(double r){
+        nCapacity -= r;
+        if (nCapacity < (oCapacity * 0.25)){
+            return oCapacity;
         }
+        return nCapacity;
     }
 
-    public String toString(){
-        return capacity;
-    }
 }
