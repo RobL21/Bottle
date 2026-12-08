@@ -3,11 +3,10 @@ import java.io.IOException;
 import java.util.Scanner;
 import java.io.File;
 
+public class Main {
 
-public class Main{
+    public static void main(String[] args) throws IOException {
 
-    public static void main(String[] args) throws IOException{
-    
         // double amt;
 
         // Bottle water = new Bottle(1000.0);
@@ -25,16 +24,29 @@ public class Main{
         // System.out.println(amt);
         // amt = shampoo.updateAmount(1.0);
         // System.out.println(amt);
-        
-        Bottle[] bottles = new Bottle[999];
+
+        Bottle[] bottles = new Bottle[1000];
         File f = new File("bottles.txt");
         Scanner s = new Scanner(f);
 
-        for (byte i = 0; i < 1000; i++){
-            bottles[i] = new Bottle(s.nextInt());
-            s.nextLine();
+        for (int i = 0; i < 1000; i++) {
+     
+                bottles[i] = new Bottle(s.nextInt());
+                while () {
+                    bottles[i].updateAmount( );
+                }
+                s.nextLine();
+
         }
-        
+
+        int total = 0;
+
+        for (int i = 0; i < 1000; i++) {
+            total += bottles[i].getCapacity();
+        }
+
+        System.out.println(total);
+
     }
 
 }
