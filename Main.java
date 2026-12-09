@@ -30,16 +30,18 @@ public class Main {
         Scanner s = new Scanner(f);
 
         for (int i = 0; i < 1000; i++) {
-     
-                bottles[i] = new Bottle(s.nextInt());
-                while () {
-                    bottles[i].updateAmount( );
-                }
-                s.nextLine();
+
+            String l = s.nextLine();
+            Scanner line = new Scanner(l);
+
+            bottles[i] = new Bottle(line.nextDouble());
+            while (line.hasNextDouble()) {
+                bottles[i].updateAmount(line.nextDouble());
+            }
 
         }
 
-        int total = 0;
+        double total = 0;
 
         for (int i = 0; i < 1000; i++) {
             total += bottles[i].getCapacity();
